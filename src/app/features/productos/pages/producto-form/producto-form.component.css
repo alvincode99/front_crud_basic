@@ -1,0 +1,49 @@
+.form-page h2 {
+  margin-top: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field-checkbox {
+  justify-content: center;
+}
+
+.field-checkbox input {
+  width: 20px;
+  height: 20px;
+}
+
+.error {
+  min-height: 1rem;
+  color: #b22626;
+}
+
+.actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.7rem;
+}
+
+.primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.ghost {
+  background: #e7edf8;
+  color: #28456e;
+}

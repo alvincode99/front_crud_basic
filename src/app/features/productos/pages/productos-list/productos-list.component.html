@@ -1,0 +1,80 @@
+<div class="toolbar">
+  <div class="search-box">
+    <label for="nombre-search">Buscar por nombre</label>
+    <input
+      id="nombre-search"
+      type="text"
+      [(ngModel)]="nombre"
+      placeholder="Ej: Teclado mecanico"
+      (keyup.enter)="buscar()"
+    />
+    <button class="primary" (click)="buscar()">Buscar</button>
+    <button class="ghost" (click)="limpiarBusqueda()">Limpiar</button>
+  </div>
+  <a class="btn-link" routerLink="/productos/nuevo">Nuevo producto</a>
+</div>
+
+<app-alert type="error" [message]="errorMessage"></app-alert>
+<app-alert type="success" [message]="successMessage"></app-alert>
+<app-loader [visible]="loading" text="Cargando productos..."></app-loader>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>SKU</th>
+        <th>
+          <button class="sort-btn" (click)="toggleSort('nombre')">
+            Nombre ({{ sortField === 'nombre' ? sortDirection : '-' }})
+          </button>
+        </th>
+        <th>Categoria</th>
+        <th>
+          <button class="sort-btn" (click)="toggleSort('precio')">
+            Precio ({{ sortField === 'precio' ? sortDirection : '-' }})
+          </button>
+        </th>
+        <th>Stock</th>
+        <th>Activo</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @if (productos.length === 0 && !loading) {
+        <tr>
+          <td colspan="7">No hay productos para mostrar.</td>
+        </tr>
+      }
+      @for (producto of productos; track producto.id) {
+        <tr>
+          <td>{{ producto.sku }}</td>
+          <td>{{ producto.nombre }}</td>
+          <td>{{ producto.categoria }}</td>
+          <td>{{ producto.precio | currency: 'USD' : 'symbol' : '1.2-2' }}</td>
+          <td>{{ producto.stock }}</td>
+          <td>{{ producto.activo ? 'Si' : 'No' }}</td>
+          <td class="actions">
+            <a [routerLink]="['/productos', producto.id]">Ver</a>
+            <a [routerLink]="['/productos', producto.id, 'editar']">Editar</a>
+            <button class="danger-inline" (click)="deleteProduct(producto)">
+              Eliminar
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+<div class="pagination">
+  <button (click)="previousPage()" [disabled]="page === 0 || loading">
+    Anterior
+  </button>
+  <span>Pagina {{ page + 1 }} de {{ totalPages || 1 }} ({{ totalElements }} items)</span>
+  <button
+    (click)="nextPage()"
+    [disabled]="page + 1 >= totalPages || loading || totalPages === 0"
+  >
+    Siguiente
+  </button>
+</div>

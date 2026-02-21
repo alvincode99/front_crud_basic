@@ -1,0 +1,26 @@
+.alert {
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+}
+
+.info {
+  background: #edf4ff;
+  color: #21497a;
+}
+
+.success {
+  background: #e8f9ef;
+  color: #0c6d34;
+}
+
+.error {
+  background: #ffefef;
+  color: #9b2323;
+}
+
+.warning {
+  background: #fff5df;
+  color: #825300;
+}

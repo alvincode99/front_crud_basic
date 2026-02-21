@@ -1,0 +1,22 @@
+.detail-page h2 {
+  margin-top: 0;
+}
+
+.card {
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 1rem;
+  background: #f8fbff;
+}
+
+.actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.9rem;
+}
+
+.actions a {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 600;
+}

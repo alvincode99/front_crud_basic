@@ -1,0 +1,21 @@
+<section class="detail-page">
+  <h2>Detalle de producto</h2>
+  <app-alert type="error" [message]="errorMessage"></app-alert>
+  <app-loader [visible]="loading" text="Cargando detalle..."></app-loader>
+
+  @if (producto) {
+    <article class="card">
+      <p><strong>SKU:</strong> {{ producto.sku }}</p>
+      <p><strong>Nombre:</strong> {{ producto.nombre }}</p>
+      <p><strong>Categoria:</strong> {{ producto.categoria }}</p>
+      <p><strong>Precio:</strong> {{ producto.precio | currency: 'USD' }}</p>
+      <p><strong>Stock:</strong> {{ producto.stock }}</p>
+      <p><strong>Activo:</strong> {{ producto.activo ? 'Si' : 'No' }}</p>
+
+      <div class="actions">
+        <a [routerLink]="['/productos', producto.id, 'editar']">Editar</a>
+        <a routerLink="/productos">Volver a lista</a>
+      </div>
+    </article>
+  }
+</section>
